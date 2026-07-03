@@ -1,0 +1,838 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Kamadhenu AI - Indian Cattle & Buffalo Breed Recognition</title>
+  
+  <!-- Fonts and Icons -->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Outfit:wght@300;400;500;600;700;800&family=Inter:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+  
+  <!-- Custom Styles -->
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+  
+  <!-- Main Grid Layout -->
+  <div class="app-container">
+    
+    <!-- Sidebar Navigation -->
+    <aside class="sidebar">
+      <div class="sidebar-brand">
+        <div class="brand-logo">
+          <i class="fa-solid fa-cow brand-icon"></i>
+        </div>
+        <div class="brand-text">
+          <h1>Kamadhenu AI</h1>
+          <span>Breed Identifier</span>
+        </div>
+      </div>
+      
+      <nav class="sidebar-nav">
+        <ul>
+          <li class="nav-item active" data-target="dashboard-view">
+            <i class="fa-solid fa-chart-line"></i>
+            <span>Dashboard</span>
+          </li>
+          <li class="nav-item" data-target="scanner-view">
+            <i class="fa-solid fa-expand"></i>
+            <span>Breed Scanner</span>
+          </li>
+          <li class="nav-item" data-target="explorer-view">
+            <i class="fa-solid fa-magnifying-glass"></i>
+            <span>Breed Explorer</span>
+          </li>
+          <li class="nav-item" data-target="map-view">
+            <i class="fa-solid fa-map-location-dot"></i>
+            <span>Interactive Map</span>
+          </li>
+          <li class="nav-item" data-target="compare-view">
+            <i class="fa-solid fa-code-compare"></i>
+            <span>Compare Breeds</span>
+          </li>
+        </ul>
+      </nav>
+      
+      <div class="sidebar-footer">
+        <div class="system-status">
+          <span class="status-indicator online"></span>
+          <div class="status-details">
+            <span class="status-title">AI Engine Active</span>
+            <span class="status-meta">MobileNetV3-Cattle</span>
+          </div>
+        </div>
+        <div class="time-widget">
+          <span id="current-time">20:44:00</span>
+          <span class="date-lbl">IST | Local Time</span>
+        </div>
+      </div>
+    </aside>
+    
+    <!-- Main Content Area -->
+    <main class="main-content">
+      
+      <!-- Top Bar Header -->
+      <header class="app-header">
+        <div class="header-search">
+          <i class="fa-solid fa-magnifying-glass search-icon"></i>
+          <input type="text" id="global-search" placeholder="Search breeds, regions, characteristics...">
+        </div>
+        <div class="header-actions">
+          <div class="stat-badge">
+            <i class="fa-solid fa-database text-amber"></i>
+            <span>8 Breeds Loaded</span>
+          </div>
+          <div class="stat-badge">
+            <i class="fa-solid fa-location-dot text-emerald"></i>
+            <span>6 States Covered</span>
+          </div>
+          <div class="theme-toggle">
+            <i class="fa-solid fa-moon"></i>
+          </div>
+        </div>
+      </header>
+      
+      <!-- View Sections Wrapper -->
+      <div class="view-wrapper">
+        
+        <!-- DASHBOARD VIEW -->
+        <section id="dashboard-view" class="view-section active">
+          <div class="hero-card">
+            <div class="hero-overlay"></div>
+            <div class="hero-content">
+              <span class="badge badge-accent">Indigenous Livestock AI</span>
+              <h2>Preserving & Identifying India's Bovine Heritage</h2>
+              <p>Harness the power of computer vision and deep heuristics to recognize major Indian cattle and buffalo breeds, explore their native geography, and compare their characteristics.</p>
+              <button class="btn btn-primary btn-glow nav-btn" data-target="scanner-view">
+                <i class="fa-solid fa-expand"></i> Launch Breed Scanner
+              </button>
+            </div>
+            <div class="hero-graphic">
+              <i class="fa-solid fa-cow large-glow-icon"></i>
+            </div>
+          </div>
+          
+          <div class="dashboard-stats-grid">
+            <div class="stat-card">
+              <div class="stat-icon-wrapper cattle-bg">
+                <i class="fa-solid fa-cow text-amber"></i>
+              </div>
+              <div class="stat-info">
+                <h3>Cattle Breeds</h3>
+                <span class="stat-num">5</span>
+                <span class="stat-desc">Gir, Sahiwal, Kankrej, Ongole, Hallikar</span>
+              </div>
+            </div>
+            <div class="stat-card">
+              <div class="stat-icon-wrapper buffalo-bg">
+                <i class="fa-solid fa-bullseye text-emerald"></i>
+              </div>
+              <div class="stat-info">
+                <h3>Buffalo Breeds</h3>
+                <span class="stat-num">3</span>
+                <span class="stat-desc">Murrah, Jaffarabadi, Surti</span>
+              </div>
+            </div>
+            <div class="stat-card">
+              <div class="stat-icon-wrapper yield-bg">
+                <i class="fa-solid fa-droplet text-blue"></i>
+              </div>
+              <div class="stat-info">
+                <h3>Highest Milk Yield</h3>
+                <span class="stat-num">>3,000L</span>
+                <span class="stat-desc">Murrah Buffalo & Sahiwal Cattle</span>
+              </div>
+            </div>
+          </div>
+          
+          <div class="dashboard-split">
+            <div class="split-col main-col">
+              <div class="section-title">
+                <h3>Featured Breed of the Day</h3>
+                <span class="subtitle">Highlighting exceptional indigenous traits</span>
+              </div>
+              <div class="featured-breed-card">
+                <div class="featured-img-container">
+                  <img src="samples/gir_cow.png" alt="Gir Cow" id="featured-breed-img">
+                  <span class="category-badge">Cattle - Milch</span>
+                </div>
+                <div class="featured-details">
+                  <div class="details-header">
+                    <h4>Gir Cow</h4>
+                    <span class="origin-tag"><i class="fa-solid fa-map-pin"></i> Gujarat (Gir Forests)</span>
+                  </div>
+                  <p class="description">The Gir is one of the principal Zebu breeds originating in India. Highly popular for its milk yield, heat tolerance, and resistance to tropical diseases.</p>
+                  <div class="highlight-attributes">
+                    <div class="attr-chip"><span class="chip-label">Hump:</span> <span class="chip-val">Large / Prominent</span></div>
+                    <div class="attr-chip"><span class="chip-label">Ears:</span> <span class="chip-val">Long & Pendulous</span></div>
+                    <div class="attr-chip"><span class="chip-label">Forehead:</span> <span class="chip-val">Convex (Dome-like)</span></div>
+                  </div>
+                  <div class="featured-actions">
+                    <button class="btn btn-secondary" onclick="viewBreedDetails('Gir')">
+                      Learn More <i class="fa-solid fa-arrow-right"></i>
+                    </button>
+                  </div>
+                </div>
+              </div>
+            </div>
+            
+            <div class="split-col side-col">
+              <div class="section-title">
+                <h3>Quick Scanner Demo</h3>
+                <span class="subtitle">Select a sample image to test AI detection</span>
+              </div>
+              <div class="demo-launcher-card">
+                <p>Click any pre-loaded breed photo to load it into the scanning module directly.</p>
+                <div class="quick-demo-grid">
+                  <div class="demo-thumb" onclick="launchDemo('gir_cow')">
+                    <img src="samples/gir_cow.png" alt="Gir">
+                    <span>Gir Cow</span>
+                  </div>
+                  <div class="demo-thumb" onclick="launchDemo('sahiwal_cow')">
+                    <img src="samples/sahiwal_cow.png" alt="Sahiwal">
+                    <span>Sahiwal Cow</span>
+                  </div>
+                  <div class="demo-thumb" onclick="launchDemo('murrah_buffalo')">
+                    <img src="samples/murrah_buffalo.png" alt="Murrah">
+                    <span>Murrah Buffalo</span>
+                  </div>
+                  <div class="demo-thumb" onclick="launchDemo('kankrej_bull')">
+                    <img src="samples/kankrej_bull.png" alt="Kankrej">
+                    <span>Kankrej Bull</span>
+                  </div>
+                </div>
+              </div>
+            </div>
+          </div>
+        </section>
+        
+        <!-- BREED SCANNER VIEW -->
+        <section id="scanner-view" class="view-section">
+          <div class="section-title-large">
+            <h2>AI Breed Recognition Scanner</h2>
+            <p>Upload a bovine image or choose a demo sample. The scanner will run live anatomical parsing to identify native breed visual markers.</p>
+          </div>
+          
+          <div class="scanner-layout">
+            
+            <!-- Left Side: Interactive Image Viewer & Canvas -->
+            <div class="scanner-card visual-workspace">
+              <div class="card-header">
+                <h3><i class="fa-solid fa-image"></i> Interactive Scan Console</h3>
+                <span class="scan-status-badge text-muted" id="scanner-state-lbl">Awaiting Image</span>
+              </div>
+              
+              <div class="scan-display-area" id="scan-container">
+                <!-- Empty State Uploader -->
+                <div class="upload-dropzone" id="dropzone">
+                  <i class="fa-solid fa-cloud-arrow-up upload-icon"></i>
+                  <h4>Drag and drop image here</h4>
+                  <p>Supports PNG, JPG, JPEG formats</p>
+                  <span class="divider-lbl">or</span>
+                  <label for="image-upload-btn" class="btn btn-secondary btn-sm">
+                    Browse File
+                  </label>
+                  <input type="file" id="image-upload-btn" accept="image/*" style="display: none;">
+                </div>
+                
+                <!-- Main Scanning Preview Elements -->
+                <div class="preview-wrapper hidden" id="preview-container">
+                  <img id="scan-preview-img" src="" alt="Scan preview">
+                  <canvas id="scanner-canvas"></canvas>
+                  <div class="scanner-beam hidden" id="scanner-beam-line"></div>
+                </div>
+              </div>
+              
+              <!-- Quick demo selector under scanner -->
+              <div class="scanner-demo-picker">
+                <span>Quick Test Samples:</span>
+                <div class="picker-thumbs">
+                  <button class="picker-thumb" onclick="loadScannerImage('samples/gir_cow.png', 'Gir')">
+                    <img src="samples/gir_cow.png" alt="Gir">
+                    <span>Gir Cow</span>
+                  </button>
+                  <button class="picker-thumb" onclick="loadScannerImage('samples/sahiwal_cow.png', 'Sahiwal')">
+                    <img src="samples/sahiwal_cow.png" alt="Sahiwal">
+                    <span>Sahiwal Cow</span>
+                  </button>
+                  <button class="picker-thumb" onclick="loadScannerImage('samples/murrah_buffalo.png', 'Murrah')">
+                    <img src="samples/murrah_buffalo.png" alt="Murrah">
+                    <span>Murrah Buffalo</span>
+                  </button>
+                  <button class="picker-thumb" onclick="loadScannerImage('samples/kankrej_bull.png', 'Kankrej')">
+                    <img src="samples/kankrej_bull.png" alt="Kankrej">
+                    <span>Kankrej Bull</span>
+                  </button>
+                </div>
+              </div>
+            </div>
+            
+            <!-- Right Side: AI Console Log & Visual Heuristic Assist -->
+            <div class="scanner-card info-workspace">
+              <div class="console-tabs">
+                <button class="console-tab-btn active" id="tab-btn-console" onclick="switchConsoleTab('console')">
+                  <i class="fa-solid fa-terminal"></i> AI Parser Logs
+                </button>
+                <button class="console-tab-btn" id="tab-btn-assist" onclick="switchConsoleTab('assist')">
+                  <i class="fa-solid fa-list-check"></i> Visual Assist Check
+                </button>
+              </div>
+              
+              <!-- Tab content 1: AI Diagnostics Terminal -->
+              <div class="console-tab-content active" id="console-tab">
+                <div class="terminal-box">
+                  <div class="terminal-header">
+                    <span class="term-dot red"></span>
+                    <span class="term-dot yellow"></span>
+                    <span class="term-dot green"></span>
+                    <span class="term-title">kamadhenu_parser.sh</span>
+                  </div>
+                  <div class="terminal-body" id="console-logs">
+                    <div class="log-line text-muted">&gt; System initialized. Waiting for input image...</div>
+                    <div class="log-line text-muted">&gt; Ready for local diagnostic classification.</div>
+                  </div>
+                </div>
+              </div>
+              
+              <!-- Tab content 2: Visual Assist Checkbox list -->
+              <div class="console-tab-content" id="assist-tab">
+                <div class="assist-panel">
+                  <p class="assist-intro"><i class="fa-solid fa-circle-info text-blue"></i> Uploading your own custom cattle photo? Refine the diagnostic analysis by confirming visible anatomical markers below.</p>
+                  
+                  <div class="assist-group">
+                    <label class="assist-lbl">1. Hump Size</label>
+                    <div class="assist-options">
+                      <label class="radio-card">
+                        <input type="radio" name="assist-hump" value="none">
+                        <div class="radio-content">
+                          <span>Flat (No Hump)</span>
+                          <small>Common in Buffaloes</small>
+                        </div>
+                      </label>
+                      <label class="radio-card">
+                        <input type="radio" name="assist-hump" value="small">
+                        <div class="radio-content">
+                          <span>Small / Medium</span>
+                          <small>Sahiwal, Red Sindhi</small>
+                        </div>
+                      </label>
+                      <label class="radio-card">
+                        <input type="radio" name="assist-hump" value="large">
+                        <div class="radio-content">
+                          <span>Large / Prominent</span>
+                          <small>Gir, Kankrej, Ongole</small>
+                        </div>
+                      </label>
+                    </div>
+                  </div>
+                  
+                  <div class="assist-group">
+                    <label class="assist-lbl">2. Horn Curvature & Shape</label>
+                    <div class="assist-options">
+                      <label class="radio-card">
+                        <input type="radio" name="assist-horns" value="curved-back">
+                        <div class="radio-content">
+                          <span>Down & Backward Curve</span>
+                          <small>Gir style</small>
+                        </div>
+                      </label>
+                      <label class="radio-card">
+                        <input type="radio" name="assist-horns" value="lyre">
+                        <div class="radio-content">
+                          <span>Huge Lyre-shaped</span>
+                          <small>Kankrej style</small>
+                        </div>
+                      </label>
+                      <label class="radio-card">
+                        <input type="radio" name="assist-horns" value="tight-curl">
+                        <div class="radio-content">
+                          <span>Tightly Curled / Spiral</span>
+                          <small>Murrah style</small>
+                        </div>
+                      </label>
+                      <label class="radio-card">
+                        <input type="radio" name="assist-horns" value="sickle">
+                        <div class="radio-content">
+                          <span>Sickle-shaped</span>
+                          <small>Surti style</small>
+                        </div>
+                      </label>
+                    </div>
+                  </div>
+                  
+                  <div class="assist-group">
+                    <label class="assist-lbl">3. Ear Placement & Structure</label>
+                    <div class="assist-options">
+                      <label class="radio-card">
+                        <input type="radio" name="assist-ears" value="normal">
+                        <div class="radio-content">
+                          <span>Horizontal / Small</span>
+                          <small>Sahiwal, Buffaloes</small>
+                        </div>
+                      </label>
+                      <label class="radio-card">
+                        <input type="radio" name="assist-ears" value="pendulous">
+                        <div class="radio-content">
+                          <span>Long & Leaf-like drooping</span>
+                          <small>Gir Cow</small>
+                        </div>
+                      </label>
+                    </div>
+                  </div>
+                </div>
+              </div>
+              
+              <div class="scanner-actions">
+                <button class="btn btn-primary btn-glow" id="start-scan-btn" disabled>
+                  <i class="fa-solid fa-microchip"></i> Start Diagnostic Analysis
+                </button>
+                <button class="btn btn-secondary" id="reset-scan-btn">
+                  Reset
+                </button>
+              </div>
+            </div>
+          </div>
+          
+          <!-- Scan Result Panel (hidden by default) -->
+          <div class="scan-result-panel hidden" id="scan-result-container">
+            <div class="result-header">
+              <div class="result-title-block">
+                <span class="badge badge-success"><i class="fa-solid fa-circle-check"></i> Analysis Complete</span>
+                <h3 id="result-breed-name">Gir Cow Detected</h3>
+                <span class="result-scientific" id="result-scientific-name">Bos indicus</span>
+              </div>
+              <div class="result-confidence">
+                <span class="conf-pct" id="result-confidence-val">94.7%</span>
+                <span class="conf-lbl">AI Confidence Score</span>
+              </div>
+            </div>
+            
+            <div class="result-details-grid">
+              <div class="result-metric-card">
+                <span class="lbl"><i class="fa-solid fa-map-pin"></i> Origin State</span>
+                <span class="val" id="result-origin">Gujarat</span>
+              </div>
+              <div class="result-metric-card">
+                <span class="lbl"><i class="fa-solid fa-droplet text-blue"></i> Dairy Purpose</span>
+                <span class="val" id="result-purpose">Milch / Dairy</span>
+              </div>
+              <div class="result-metric-card">
+                <span class="lbl"><i class="fa-solid fa-scale-balanced"></i> Avg Milk Yield</span>
+                <span class="val" id="result-yield">2,000 Liters / Lactation</span>
+              </div>
+              <div class="result-metric-card">
+                <span class="lbl"><i class="fa-solid fa-percent text-amber"></i> Avg Milk Fat</span>
+                <span class="val" id="result-fat">4.5% - 4.9%</span>
+              </div>
+            </div>
+            
+            <div class="result-breakdown">
+              <h4>Trait Match Breakdown</h4>
+              <div class="trait-bars">
+                <div class="trait-bar-item">
+                  <div class="bar-info">
+                    <span>Dome-shaped forehead (Gir marker)</span>
+                    <span id="trait-dome-val">98% match</span>
+                  </div>
+                  <div class="bar-outer"><div class="bar-inner" id="trait-dome-bar" style="width: 98%;"></div></div>
+                </div>
+                <div class="trait-bar-item">
+                  <div class="bar-info">
+                    <span>Pendulous leaf ears (Gir marker)</span>
+                    <span id="trait-ears-val">94% match</span>
+                  </div>
+                  <div class="bar-outer"><div class="bar-inner" id="trait-ears-bar" style="width: 94%;"></div></div>
+                </div>
+                <div class="trait-bar-item">
+                  <div class="bar-info">
+                    <span>Downward/backward horn arc</span>
+                    <span id="trait-horns-val">90% match</span>
+                  </div>
+                  <div class="bar-outer"><div class="bar-inner" id="trait-horns-bar" style="width: 90%;"></div></div>
+                </div>
+              </div>
+            </div>
+            
+            <div class="result-breakdown" style="margin-top: 20px;">
+              <h4>Match Candidates</h4>
+              <div class="candidate-bar-list">
+                <div class="candidate-row">
+                  <span class="candidate-name" id="cand-name-0">Gir Cow</span>
+                  <div class="candidate-bar-outer"><div class="candidate-bar-inner a" id="cand-bar-0" style="width: 94.7%;"></div></div>
+                  <span class="candidate-pct" id="cand-pct-0">94.7%</span>
+                </div>
+                <div class="candidate-row">
+                  <span class="candidate-name" id="cand-name-1">Sahiwal Cow</span>
+                  <div class="candidate-bar-outer"><div class="candidate-bar-inner b" id="cand-bar-1" style="width: 3.2%;"></div></div>
+                  <span class="candidate-pct" id="cand-pct-1">3.2%</span>
+                </div>
+                <div class="candidate-row">
+                  <span class="candidate-name" id="cand-name-2">Kankrej Bull</span>
+                  <div class="candidate-bar-outer"><div class="candidate-bar-inner b" id="cand-bar-2" style="width: 2.1%;"></div></div>
+                  <span class="candidate-pct" id="cand-pct-2">2.1%</span>
+                </div>
+              </div>
+            </div>
+            
+            <div class="result-footer-actions">
+              <button class="btn btn-primary" id="view-profile-btn">
+                <i class="fa-solid fa-book-open"></i> Open Full Breed Encyclopedia
+              </button>
+              <button class="btn btn-secondary nav-btn" data-target="compare-view" id="compare-result-btn">
+                <i class="fa-solid fa-code-compare"></i> Compare with other Breeds
+              </button>
+            </div>
+          </div>
+        </section>
+        
+        <!-- BREED EXPLORER VIEW -->
+        <section id="explorer-view" class="view-section">
+          <div class="section-title-large">
+            <h2>Indigenous Bovine Encyclopedia</h2>
+            <p>Search, filter, and discover the visual markers, geographical origin, and performance statistics of India's elite cattle and buffalo breeds.</p>
+          </div>
+          
+          <!-- Filters Toolbar -->
+          <div class="explorer-toolbar">
+            <div class="filter-group">
+              <label for="filter-category"><i class="fa-solid fa-cow"></i> Category</label>
+              <select id="filter-category">
+                <option value="all">All Species</option>
+                <option value="Cattle">Cattle (Cow/Bull)</option>
+                <option value="Buffalo">Buffalo</option>
+              </select>
+            </div>
+            <div class="filter-group">
+              <label for="filter-purpose"><i class="fa-solid fa-list"></i> Primary Use</label>
+              <select id="filter-purpose">
+                <option value="all">All Purposes</option>
+                <option value="Milch">Milch (Milk Yield)</option>
+                <option value="Draft">Draft (Agri Work)</option>
+                <option value="Dual">Dual Purpose</option>
+              </select>
+            </div>
+            <div class="filter-group">
+              <label for="filter-state"><i class="fa-solid fa-map-location"></i> Origin State</label>
+              <select id="filter-state">
+                <option value="all">All of India</option>
+                <option value="Gujarat">Gujarat</option>
+                <option value="Punjab">Punjab</option>
+                <option value="Haryana">Haryana</option>
+                <option value="Andhra Pradesh">Andhra Pradesh</option>
+                <option value="Karnataka">Karnataka</option>
+                <option value="Tamil Nadu">Tamil Nadu</option>
+              </select>
+            </div>
+            <div class="filter-group flex-grow">
+              <label for="explorer-search"><i class="fa-solid fa-magnifying-glass"></i> Search</label>
+              <input type="text" id="explorer-search" placeholder="Type breed name, color, horns...">
+            </div>
+            <button class="btn btn-secondary btn-sm reset-filters-btn" id="clear-filters-btn">
+              Reset Filters
+            </button>
+          </div>
+          
+          <!-- Breed Grid -->
+          <div class="breed-grid" id="breed-grid-container">
+            <!-- Dynamically populated from JS -->
+          </div>
+        </section>
+        
+        <!-- INTERACTIVE MAP VIEW -->
+        <section id="map-view" class="view-section">
+          <div class="section-title-large">
+            <h2>Geographical Distribution Map</h2>
+            <p>Hover and click states on the map of India to find which indigenous cattle and buffalo breeds are native to that agro-climatic region.</p>
+          </div>
+          
+          <div class="map-layout">
+            <!-- Left: Beautiful stylized custom SVG map of India -->
+            <div class="map-container card">
+              <svg id="india-svg-map" viewBox="0 0 800 900" width="100%" height="100%" xmlns="http://www.w3.org/2000/svg">
+                <!-- Stylized, simplified outlines for key states of India with cattle heritage -->
+                <!-- Gujarat -->
+                <path class="state-path" d="M 60 410 L 90 410 L 110 370 L 130 380 L 150 360 L 160 380 L 190 380 L 200 410 L 190 450 L 160 470 L 140 450 L 130 470 L 115 475 L 110 460 L 95 460 L 80 435 L 50 430 Z" id="state-gujarat" data-state="Gujarat"></path>
+                
+                <!-- Rajasthan -->
+                <path class="state-path" d="M 110 370 L 140 310 L 150 280 L 190 280 L 220 250 L 255 270 L 270 300 L 260 330 L 280 370 L 250 410 L 200 410 L 190 380 L 160 380 L 150 360 L 130 380 Z" id="state-rajasthan" data-state="Rajasthan"></path>
+                
+                <!-- Punjab -->
+                <path class="state-path" d="M 190 280 L 195 240 L 210 220 L 230 200 L 245 220 L 250 240 L 220 250 Z" id="state-punjab" data-state="Punjab"></path>
+                
+                <!-- Haryana -->
+                <path class="state-path" d="M 220 250 L 250 240 L 260 250 L 265 270 L 255 270 Z M 255 270 L 260 280 L 250 290 L 235 285 Z" id="state-haryana" data-state="Haryana"></path>
+                
+                <!-- Uttar Pradesh -->
+                <path class="state-path" d="M 270 300 L 320 270 L 370 290 L 400 310 L 430 320 L 460 320 L 440 370 L 390 395 L 340 390 L 330 360 L 280 370 Z" id="state-uttarpradesh" data-state="Uttar Pradesh"></path>
+                
+                <!-- Maharashtra -->
+                <path class="state-path" d="M 190 450 L 200 410 L 250 410 L 290 435 L 310 420 L 340 450 L 350 490 L 320 540 L 270 545 L 265 520 L 230 500 L 205 500 L 195 480 Z" id="state-maharashtra" data-state="Maharashtra"></path>
+                
+                <!-- Karnataka -->
+                <path class="state-path" d="M 230 500 L 265 520 L 270 545 L 310 550 L 305 580 L 320 620 L 310 655 L 270 670 L 255 640 L 250 570 L 245 560 Z" id="state-karnataka" data-state="Karnataka"></path>
+                
+                <!-- Andhra Pradesh -->
+                <path class="state-path" d="M 310 550 L 320 540 L 350 535 L 380 550 L 400 580 L 380 620 L 360 645 L 340 650 L 320 620 L 305 580 Z" id="state-andhrapradesh" data-state="Andhra Pradesh"></path>
+                
+                <!-- Tamil Nadu -->
+                <path class="state-path" d="M 270 670 L 310 655 L 340 650 L 355 680 L 370 710 L 355 750 L 330 750 L 310 740 L 285 710 Z" id="state-tamilnadu" data-state="Tamil Nadu"></path>
+                
+                <!-- Overlay details for other states collectively labeled as "Rest of India" -->
+                <path class="state-path-neutral" d="M 230 200 L 260 170 L 300 160 L 340 180 L 355 210 L 320 270 L 260 250 Z M 460 320 L 500 320 L 520 350 L 530 400 L 490 430 L 440 370 Z M 340 450 L 380 435 L 430 440 L 460 480 L 450 520 L 400 540 L 350 490 Z" id="state-other" data-state="Rest of India"></path>
+                
+                <!-- State labels in SVG -->
+                <text x="145" y="440" class="state-label">Gujarat</text>
+                <text x="175" y="340" class="state-label">Rajasthan</text>
+                <text x="210" y="235" class="state-label">Punjab</text>
+                <text x="235" y="275" class="state-label">Haryana</text>
+                <text x="350" y="335" class="state-label">Uttar Pradesh</text>
+                <text x="250" y="475" class="state-label">Maharashtra</text>
+                <text x="270" y="600" class="state-label">Karnataka</text>
+                <text x="345" y="590" class="state-label">Andhra Pradesh</text>
+                <text x="315" y="700" class="state-label">Tamil Nadu</text>
+              </svg>
+            </div>
+            
+            <!-- Right: State Information & Breeds Card -->
+            <div class="map-sidebar-card card">
+              <div class="map-sidebar-header">
+                <i class="fa-solid fa-map-location-dot sidebar-map-icon"></i>
+                <div class="map-sidebar-titles">
+                  <h3 id="map-active-state">Select a State</h3>
+                  <p id="map-state-region">Click on highlighted regions of India to see native breeds</p>
+                </div>
+              </div>
+              
+              <div class="map-sidebar-content">
+                <!-- State details (shown when a state is clicked) -->
+                <div id="state-details-placeholder" class="placeholder-content">
+                  <i class="fa-solid fa-circle-question placeholder-icon"></i>
+                  <p>Click any colored state on the map to explore native cattle and buffalo varieties.</p>
+                </div>
+                
+                <div id="state-details-container" class="hidden">
+                  <div class="state-description-block">
+                    <h4>Regional Livestock Context</h4>
+                    <p id="state-context-p">Select a state to view description.</p>
+                  </div>
+                  
+                  <div class="state-breeds-block">
+                    <h4>Indigenous Breeds Found (<span id="state-breeds-count">0</span>)</h4>
+                    <div class="state-breeds-list" id="state-breeds-list-container">
+                      <!-- Populated dynamically via JS -->
+                    </div>
+                  </div>
+                  
+                  <button class="btn btn-primary btn-block" id="filter-explorer-map-btn">
+                    <i class="fa-solid fa-filter"></i> View Breeds in Explorer
+                  </button>
+                </div>
+              </div>
+            </div>
+          </div>
+        </section>
+        
+        <!-- COMPARE BREEDS VIEW -->
+        <section id="compare-view" class="view-section">
+          <div class="section-title-large">
+            <h2>Head-to-Head Breed Comparison</h2>
+            <p>Select any two cattle or buffalo breeds to analyze and compare their dairy yield, milk fat composition, size, work purpose, and environmental adaptation.</p>
+          </div>
+          
+          <div class="comparison-grid-container">
+            <!-- Left Side Dropdown & Summary -->
+            <div class="compare-selector-card card" id="comp-side-a">
+              <div class="compare-card-title">Breed A (Base)</div>
+              <select id="compare-select-a" class="compare-select">
+                <!-- Populated dynamically -->
+              </select>
+              <div class="compare-img-box">
+                <img id="compare-img-a" src="samples/gir_cow.png" alt="Breed A">
+              </div>
+              <div class="compare-brief-info">
+                <h3 id="compare-name-a">Gir Cow</h3>
+                <span class="compare-badge badge-cattle" id="compare-tag-a">Cattle - Milch</span>
+                <p id="compare-desc-a">A premier milk-producing breed of India native to Gujarat, known for its convex forehead and pendulous leaf-like ears.</p>
+              </div>
+            </div>
+            
+            <!-- Middle Performance Matrix -->
+            <div class="compare-stats-card card">
+              <div class="matrix-title">Performance Comparison Matrix</div>
+              
+              <div class="matrix-rows">
+                <!-- Row 1: Daily Milk Yield -->
+                <div class="matrix-row">
+                  <div class="matrix-label">Avg Daily Milk Yield (Liters)</div>
+                  <div class="matrix-values">
+                    <span class="matrix-val-a" id="mat-yield-a">12 L</span>
+                    <span class="matrix-val-b" id="mat-yield-b">18 L</span>
+                  </div>
+                  <div class="matrix-bar-comparison">
+                    <div class="mat-bar-half left"><div class="mat-bar-fill a" id="mat-bar-yield-a" style="width: 60%;"></div></div>
+                    <div class="mat-bar-half right"><div class="mat-bar-fill b" id="mat-bar-yield-b" style="width: 90%;"></div></div>
+                  </div>
+                </div>
+                
+                <!-- Row 2: Butterfat Content -->
+                <div class="matrix-row">
+                  <div class="matrix-label">Average Butterfat (%)</div>
+                  <div class="matrix-values">
+                    <span class="matrix-val-a" id="mat-fat-a">4.5%</span>
+                    <span class="matrix-val-b" id="mat-fat-b">7.2%</span>
+                  </div>
+                  <div class="matrix-bar-comparison">
+                    <div class="mat-bar-half left"><div class="mat-bar-fill a" id="mat-bar-fat-a" style="width: 50%;"></div></div>
+                    <div class="mat-bar-half right"><div class="mat-bar-fill b" id="mat-bar-fat-b" style="width: 80%;"></div></div>
+                  </div>
+                </div>
+                
+                <!-- Row 3: Heat Tolerance -->
+                <div class="matrix-row">
+                  <div class="matrix-label">Heat & Humidity Tolerance</div>
+                  <div class="matrix-values">
+                    <span class="matrix-val-a" id="mat-heat-a">9 / 10</span>
+                    <span class="matrix-val-b" id="mat-heat-b">8 / 10</span>
+                  </div>
+                  <div class="matrix-bar-comparison">
+                    <div class="mat-bar-half left"><div class="mat-bar-fill a" id="mat-bar-heat-a" style="width: 90%;"></div></div>
+                    <div class="mat-bar-half right"><div class="mat-bar-fill b" id="mat-bar-heat-b" style="width: 80%;"></div></div>
+                  </div>
+                </div>
+                
+                <!-- Row 4: Draft / Work Power -->
+                <div class="matrix-row">
+                  <div class="matrix-label">Draft Work Capacity</div>
+                  <div class="matrix-values">
+                    <span class="matrix-val-a" id="mat-draft-a">4 / 10</span>
+                    <span class="matrix-val-b" id="mat-draft-b">3 / 10</span>
+                  </div>
+                  <div class="matrix-bar-comparison">
+                    <div class="mat-bar-half left"><div class="mat-bar-fill a" id="mat-bar-draft-a" style="width: 40%;"></div></div>
+                    <div class="mat-bar-half right"><div class="mat-bar-fill b" id="mat-bar-draft-b" style="width: 30%;"></div></div>
+                  </div>
+                </div>
+                
+                <!-- Row 5: Average Weight -->
+                <div class="matrix-row">
+                  <div class="matrix-label">Average Weight (kg)</div>
+                  <div class="matrix-values">
+                    <span class="matrix-val-a" id="mat-weight-a">450 kg</span>
+                    <span class="matrix-val-b" id="mat-weight-b">550 kg</span>
+                  </div>
+                  <div class="matrix-bar-comparison">
+                    <div class="mat-bar-half left"><div class="mat-bar-fill a" id="mat-bar-weight-a" style="width: 56%;"></div></div>
+                    <div class="mat-bar-half right"><div class="mat-bar-fill b" id="mat-bar-weight-b" style="width: 68%;"></div></div>
+                  </div>
+                </div>
+              </div>
+            </div>
+            
+            <!-- Right Side Dropdown & Summary -->
+            <div class="compare-selector-card card" id="comp-side-b">
+              <div class="compare-card-title">Breed B (Comparison)</div>
+              <select id="compare-select-b" class="compare-select">
+                <!-- Populated dynamically -->
+              </select>
+              <div class="compare-img-box">
+                <img id="compare-img-b" src="samples/murrah_buffalo.png" alt="Breed B">
+              </div>
+              <div class="compare-brief-info">
+                <h3 id="compare-name-b">Murrah Buffalo</h3>
+                <span class="compare-badge badge-buffalo" id="compare-tag-b">Buffalo - Milch</span>
+                <p id="compare-desc-b">The premier dairy buffalo breed of India native to Haryana, renowned for its curled spiral horns and rich milk fat production.</p>
+              </div>
+            </div>
+          </div>
+        </section>
+        
+      </div>
+    </main>
+  </div>
+  
+  <!-- BREED ENCYCLOPEDIA MODAL -->
+  <div class="modal-overlay hidden" id="breed-detail-modal">
+    <div class="modal-card">
+      <button class="modal-close-btn" id="close-modal-btn">
+        <i class="fa-solid fa-xmark"></i>
+      </button>
+      <div class="modal-grid">
+        <div class="modal-visual-side">
+          <img id="modal-breed-img" src="" alt="Breed full view">
+          <div class="modal-scientific-badge" id="modal-breed-scientific">Bos indicus</div>
+        </div>
+        <div class="modal-content-side">
+          <div class="modal-header">
+            <span class="badge badge-accent" id="modal-breed-badge">Cattle - Milch</span>
+            <h2 id="modal-breed-name">Gir Cow</h2>
+            <span class="modal-origin" id="modal-breed-origin"><i class="fa-solid fa-map-pin"></i> Native to Gujarat</span>
+          </div>
+          
+          <div class="modal-tabs">
+            <button class="modal-tab-btn active" onclick="switchModalTab('overview')">Overview</button>
+            <button class="modal-tab-btn" onclick="switchModalTab('traits')">Anatomical Traits</button>
+            <button class="modal-tab-btn" onclick="switchModalTab('performance')">Dairy / Work Stats</button>
+          </div>
+          
+          <div class="modal-tab-body">
+            <!-- Tab: Overview -->
+            <div class="modal-tab-section active" id="modal-tab-overview">
+              <p id="modal-desc-p">Loading breed details...</p>
+              <div class="info-table-row">
+                <span class="lbl">Primary Color:</span>
+                <span class="val" id="modal-color">Red, brown, reddish-dun</span>
+              </div>
+              <div class="info-table-row">
+                <span class="lbl">Native Tract:</span>
+                <span class="val" id="modal-native-tract">Gir Forest and Kathiawar Peninsula, Gujarat</span>
+              </div>
+            </div>
+            
+            <!-- Tab: Traits -->
+            <div class="modal-tab-section" id="modal-tab-traits">
+              <ul class="traits-bullet-list" id="modal-traits-list">
+                <li>Distinct convex shape of the forehead which shields the brain from heat.</li>
+                <li>Long pendulous ears resembling a curled leaf.</li>
+                <li>Horns pointing downwards and backwards.</li>
+              </ul>
+            </div>
+            
+            <!-- Tab: Performance -->
+            <div class="modal-tab-section" id="modal-tab-performance">
+              <div class="perf-metric-grid">
+                <div class="perf-box">
+                  <span class="lbl">Avg Lactation Yield</span>
+                  <span class="val" id="modal-perf-yield">2,110 kg</span>
+                </div>
+                <div class="perf-box">
+                  <span class="lbl">Milk Fat Content</span>
+                  <span class="val" id="modal-perf-fat">4.7%</span>
+                </div>
+                <div class="perf-box">
+                  <span class="lbl">Heat Tolerance</span>
+                  <span class="val" id="modal-perf-heat">Excellent</span>
+                </div>
+                <div class="perf-box">
+                  <span class="lbl">Draft Utility</span>
+                  <span class="val" id="modal-perf-draft">Medium (Docile)</span>
+                </div>
+              </div>
+            </div>
+          </div>
+          
+          <div class="modal-footer">
+            <button class="btn btn-primary" id="modal-compare-link-btn">
+              <i class="fa-solid fa-code-compare"></i> Compare this Breed
+            </button>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <script src="app.js"></script>
+</body>
+</html>
